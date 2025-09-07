@@ -1,0 +1,37 @@
+import pandas as pd
+df=pd.read_excel('/content/housing.xlsx')
+df.head()
+df.info()
+a=df['total_bedrooms'].mean()
+print(a)
+df['total_bedrooms'].fillna(a,inplace=True)
+df.head(10)
+def normalise(x):
+  return (x-x.mean())/x.std()
+df['total_rooms']
+df['total_rooms']=normalise(df['total_rooms'])
+df.head()
+df['ocean_proximity'].unique()
+grp=df.groupby(by='ocean_proximity')
+grp
+grp['median_income'].mean()
+def total_bedrooms_cal(x):
+  if x<=10:
+    return "small"
+  elif x>11 and x<=1000:
+    return "medium"
+  else:
+    return "large"
+
+df['total_bedroom_size']=df['total_bedrooms'].apply(total_bedrooms_cal)
+df['total_bedroom_size']
+df[['median_income',"median_house_value"]].corr()
+df[(df['housing_median_age']>40) & (df['median_income']<4)]
+import seaborn as sns # type:ignore
+sns.boxplot(x=df['median_house_value'])
+class DataVisualizer:
+  def plot_hist(self):
+    sns.histplot(df['median_house_value'],bins=7)
+d=DataVisualizer()
+d.plot_hist()
+sns.scatterplot(x=df['median_income'],y=df['median_house_value'])
